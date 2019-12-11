@@ -13,7 +13,23 @@ Il Canvas e' una parte di "schermo" rettangolare in cui disegnare elemnti grafic
 
 Nel nostro esempio il Canvas rappresenta **Lo Spazio Profondo** e quindi creiamo una classe **Spazio** che estende la Classe Canvas che verra' aggiunto alla finestra di gioco (SpaceInvaders).
 
-## Aggiungiamo elementi grafici al CANVAS implementando il Metodo Paint
+```java
+class Space extends Canvas {
+
+    Space() {
+       System.out.println("Setting canvas background and dimentions ");
+
+       setBackground (Color.BLACK);
+       setSize(800, 600);
+    }
+    
+}
+```
+## Schermata Statica di introduzione
+Supponiamo di voler avere una introduzione al gioco che visualizzi il nome del gioco e l'autore in maniera grafica.
+
+Possiamo creare una **Classe Intro** che estende la **Classe Space**.
+
 Per poter aggiungere elementi grafici al nostro **Spazio Profondo** dobbiamo sovrascrivere (@Override) la funzione `public void paint(Graphics g) {`
 
 Definiamo la Classe Paint per scriverci "Space Invaders"
@@ -23,10 +39,25 @@ Definiamo la Classe Paint per scriverci "Space Invaders"
         public void paint(Graphics g) {
             // scrivi nel canvas la scritta in Rosso 
             g.setColor(Color.red);
-            // Seleziona i Font della scritta selezionando la dimensione dei caratteri (40)
-            g.setFont(new Font("Bold", 1, 40));
+            // Seleziona i Font della scritta (Bold) e la dimensione dei caratteri (40)
+            g.setFont(new Font("Bold", Font.PLAIN, 40));
             // Scrivi partendo dalla posizione x=100 e y=100
-            g.drawString("Space Invaders", 100, 100);            
+            g.drawString("Space Invaders", 100, 100);
+            g.setFont(new Font("Bold", Font.PLAIN, 10));
+            g.drawString("          by Matteo Palitto", 110, 110);            
         }
 ```
+
+
+Aggiungo la schermata di introduzione alla finestra di gioco nel costruttore della Classe **SpaceInvaders**: 
+```java
+        Intro intro = new Intro();
+        this.add(intro);
+        // impacchetto il tutto e rendi visibile
+        this.pack();
+        this.setVisible(true);
+        // avvia l'introduzione
+        intro.run();      
+```
+
 
