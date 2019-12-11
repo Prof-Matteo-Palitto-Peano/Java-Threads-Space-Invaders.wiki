@@ -59,5 +59,44 @@ Aggiungo la schermata di introduzione alla finestra di gioco nel costruttore del
         // avvia l'introduzione
         intro.run();      
 ```
+## Una schermata di introduzione piu' interessante
+Visto che vogliamo fare bella figura, vorremmo una schermata di introduzione che faccia un "certo" effetto.
+
+Per esempio potremmo realizzare una animazione dove la scritta appaia provenire da fuori dello schermo e che "viaggi" verso l'interno...
+
+Per ottenere questo effetto possiamo usare un parametro **i** da aggiungere alla posizione e alla dimensione del carattere. Generando una successione di schermate con parametro **i** che assuma via via valori piu' piccoli, in questo modo daremo, inoltre, l'impressione che la scritta si muova e diventi piu' piccola come se si allontanasse.
+
+Per ottenere questo funzionamento, possiamo pensare di creare un Metodo **run()** nella classe **Intro** che richiami il metodo **repaint()** ereditato dalla Classe **Canvas** in un **for loop** a cui ogni iterazione il parametro **i** viene decrementato.
+
+Nota: **repaint()** esegue il metodo **update()** che di default semplicemente chiama **paint** dopo aver cancellato l'immagine precedente.
+
+```java
+class Intro extends Space {
+    private int i = 0;
+    
+    void run() throws InterruptedException {
+       setBackground (Color.BLACK);
+       setSize(800, 600);
+               
+        for(i=100;i>=0;i-=1) {
+            System.out.println("i: " + i);
+            this.repaint();
+            Thread.sleep(50);
+        }
+
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        // scrivi nel canvas la scritta in Rosso 
+        g.setColor(Color.red);
+        g.setFont(new Font("Bold", Font.PLAIN, 40+i));
+        g.drawString("Space Invaders", 100+i, 100+i);
+        g.setFont(new Font("Bold", Font.PLAIN, 10+i));
+        g.drawString("          by Matteo Palitto", 110+i+i, 110+i+i);
+    }
+
+}
+```
 
 
