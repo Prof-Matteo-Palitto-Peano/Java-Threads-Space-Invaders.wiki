@@ -25,7 +25,7 @@ class Space extends Canvas {
     
 }
 ```
-## Schermata Statica di introduzione
+## Schermata Statica di introduzione -STEP 1
 Supponiamo di voler avere una introduzione al gioco che visualizzi il nome del gioco e l'autore in maniera grafica.
 
 Possiamo creare una **Classe Intro** che estende la **Classe Space**.
@@ -59,7 +59,7 @@ Aggiungo la schermata di introduzione alla finestra di gioco nel costruttore del
         // avvia l'introduzione
         intro.run();      
 ```
-## Una schermata di introduzione piu' interessante
+## Una schermata di introduzione piu' interessante - STEP 2
 Visto che vogliamo fare bella figura, vorremmo una schermata di introduzione che faccia un "certo" effetto.
 
 Per esempio potremmo realizzare una animazione dove la scritta appaia provenire da fuori dello schermo e che "viaggi" verso l'interno...
@@ -98,5 +98,31 @@ class Intro extends Space {
 
 }
 ```
+Il problema che noterete nell'eseguire questa animazione, e' if fastidioso sfarfallio...
+
+## Eliminazione del fastidiose sfarfallio - Step 3
+Lo sfarfallio e' dovuto al fatto che l'operazione di formazione dell'immagine sullo schermo e la formazione della immagine da visualizzare nel canvas non sono sincronizzate... quindi alcuni fotogrammi verranno riprodotti qundo abbiamo appena finito di cancellare il canvas da immagine precedente, altre volte, quando ancora l'immagine non e' del tutto terminata.
+
+Per risolvere questo noioso problema, possiamo usare  due Canvas, uno su cui costruire la nuova immagine, e l'altra da visualizzare sullo schermo. Una volta che la nuova immagine viene completata, andremo a scambiare i due canvas, cosi' che la nuova immagine verra' visualizzata, mentre quella vecchia verra' cancellata per comporre l'immagine successiva.
+
+Questa strategia permette di visualizzare sullo schermo sempre un immagine completata, rimuovendo cosi' lo sfarfallio.
+
+La Classe Canvas ci da' un strumento chiamato **BufferStrategy** che automaticamente fa questo per noi.
+
+Nel metodo **run** avviamo il meccanismo di BufferStrategy: `strategy = getBufferStrategy(2);` Il **2** indica che ci bastano 2 buffer.
+
+Nel metodo **disegna**:
+```java
+        //chiediamo il buffer in cui comporre la nuova immagine
+        Graphics2D g = (Graphics2D) strategy.getDrawGraphics();
+```
+e una volta finito di disegnare nel buffer **g**
+```java
+        g.dispose(); //rilascia risorse create per la composizione di questa immagine
+        strategy.show(); //visualizza la nuova immagine sullo schermo
+```
+L'ultima istruzione e' quella che causa il nuovo buffer appena composto con la nuova immagine ad essere visualizzato sullo schermo.
+
+Una volta che richiediamo un altro buffer per comporre la prossima immagine, chiamando di nuovo il metodo **disegna()**, quando richiediamo il buffer, ci verra' dato automaticamente il buffer che non e' usato per la visualizzazione sullo schermo, cioe', ci verra' fornito il buffer con l'immagine precedente.
 
 
