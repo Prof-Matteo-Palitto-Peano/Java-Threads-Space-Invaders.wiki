@@ -118,11 +118,26 @@ Nel metodo **disegna**:
 ```
 e una volta finito di disegnare nel buffer **g**
 ```java
-        g.dispose(); //rilascia risorse create per la composizione di questa immagine
-        strategy.show(); //visualizza la nuova immagine sullo schermo
+        //rilascia risorse create per la composizione di questa immagine
+        g.dispose(); 
+        //visualizza la nuova immagine sullo schermo
+        strategy.show(); 
 ```
 L'ultima istruzione e' quella che causa il nuovo buffer appena composto con la nuova immagine ad essere visualizzato sullo schermo.
 
 Una volta che richiediamo un altro buffer per comporre la prossima immagine, chiamando di nuovo il metodo **disegna()**, quando richiediamo il buffer, ci verra' dato automaticamente il buffer che non e' usato per la visualizzazione sullo schermo, cioe', ci verra' fornito il buffer con l'immagine precedente.
 
 
+# Esercizio
+1. Editare su NetBeans il codice descritto fino allo **STEP 1**
+2. Eseguire su NetBeans il codice ottenuto da **STEP 1**
+3. Fare **Upload** su GitHub in un repo chiamato **Space Invaders**
+4. Fare il **Commit** con il seguente commento: `STEP 1: Intro Statico`
+5. Editare su NetBeans il codice descritto fino allo **STEP 2**
+6. Eseguire su NetBeans il codice ottenuto da **STEP 2**
+7. Fare **Upload** su GitHub in un repo chiamato **Space Invaders**
+8. Fare il **Commit** con il seguente commento: `STEP 2: Intro Animato`
+9. Editare su NetBeans il codice descritto fino allo **STEP 3**
+10. Eseguire su NetBeans il codice ottenuto da **STEP 3**
+11. Fare **Upload** su GitHub in un repo chiamato **Space Invaders**
+12. Fare il **Commit** con il seguente commento: `STEP 3: Intro Statico Senza SFARFALLIO`
